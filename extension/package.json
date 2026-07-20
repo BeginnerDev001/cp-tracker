@@ -1,0 +1,17 @@
+{
+  "name": "leetcode-analytics-extension",
+  "version": "1.0.0",
+  "description": "Chrome extension for LeetCode Session Tracking",
+  "scripts": {
+    "clean": "rm -rf dist",
+    "copy-assets": "mkdir -p dist && cp src/manifest.json dist/ && cp src/popup.html dist/ && cp src/popup.css dist/",
+    "build": "npm run clean && node build.js && npm run copy-assets"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "@types/node": "^25.9.2",
+    "esbuild": "^0.28.1",
+    "typescript": "^5.4.5"
+  },
+  "private": true
+}

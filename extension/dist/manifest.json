@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "LeetCode Session Tracker",
+  "version": "1.0.0",
+  "description": "Tracks your LeetCode problem-solving sessions and syncs them automatically to your account.",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://leetcode.com/problems/*",
+    "*://*.codeforces.com/*",
+    "*://*.codechef.com/*",
+    "*://*.atcoder.jp/*",
+    "http://localhost:5000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://leetcode.com/problems/*",
+        "*://*.codeforces.com/*",
+        "*://*.codechef.com/*",
+        "*://*.atcoder.jp/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

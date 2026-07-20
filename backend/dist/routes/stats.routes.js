@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const stats_controller_1 = require("../controllers/stats.controller");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.requireAuth);
+router.get('/summary', stats_controller_1.getSummaryStats);
+router.get('/by-platform', stats_controller_1.getPlatformStats);
+router.get('/by-difficulty', stats_controller_1.getDifficultyStats);
+router.get('/by-language', stats_controller_1.getLanguageStats);
+router.get('/heatmap', stats_controller_1.getHeatmap);
+router.get('/trends', stats_controller_1.getTrends);
+exports.default = router;

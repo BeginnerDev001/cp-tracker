@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  # 1. PostgreSQL Database Service
+  db:
+    image: postgres:15-alpine
+    container_name: leetcode-analytics-db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_password
+      POSTGRES_DB: leetcode_analytics
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      # Ensures the database service is fully ready to accept connections before downstream services boot
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # 2. Node.js Express API Service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: leetcode-analytics-backend
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: 5000
+      NODE_ENV: development # Sets developer logging inside the container
+      DATABASE_URL: postgresql://postgres:postgres_password@db:5432/leetcode_analytics?schema=public
+      JWT_SECRET: docker_compose_development_jwt_secret_987654321
+      JWT_EXPIRES_IN: 7d
+    depends_on:
+      db:
+        condition: service_healthy # Will not boot until db healthcheck succeeds
+    volumes:
+      # Persist backend application logs to the host machine
+      - backend_logs:/usr/src/app/logs
+
+volumes:
+  postgres_data:
+    driver: local
+  backend_logs:
+    driver: local

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeetCode Session Tracker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="card">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-area">
+        <span class="logo-icon">⏱️</span>
+        <h1>LeetCode Track</h1>
+      </div>
+      <div class="status-indicator" id="backend-status" title="Checking server connection...">
+        <span class="status-dot"></span>
+        <span class="status-text">Connecting</span>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- 1. UNAUTHENTICATED SCREEN (no login form - dashboard is the auth source) -->
+      <section id="login-view" class="view hidden">
+        <div class="auth-redirect">
+          <div class="auth-redirect-icon">🔒</div>
+          <p class="auth-redirect-title">Not signed in</p>
+          <p class="auth-redirect-message">
+            Open the <strong>LeetSync Dashboard</strong> in your browser and sign in there. Your session will sync here automatically.
+          </p>
+          <a id="open-dashboard-btn" href="#" class="btn btn-primary" target="_blank">
+            Open Dashboard
+          </a>
+        </div>
+      </section>
+
+
+      <!-- 2. TRACKING STATUS SCREEN -->
+      <section id="status-view" class="view hidden">
+        <!-- User Info Header -->
+        <div class="user-info">
+          <span class="user-label">Logged in as</span>
+          <span class="user-email" id="user-email">email@example.com</span>
+        </div>
+
+        <!-- Tracking Info Widget -->
+        <div class="tracking-widget" id="tracking-card">
+          <div class="widget-header">
+            <span class="pulse-icon hidden" id="tracking-pulse"></span>
+            <h2 id="tracking-state-title">Not Tracking</h2>
+          </div>
+
+          <div class="widget-body hidden" id="session-info">
+            <p class="problem-title" id="problem-title">Two Sum</p>
+            <div class="problem-meta">
+              <span class="badge" id="difficulty-badge">Easy</span>
+              <span class="timer" id="session-timer">00:00:00</span>
+            </div>
+            <p class="start-time">Started at: <span id="start-time-text">12:00 PM</span></p>
+          </div>
+
+          <div class="widget-empty" id="empty-state">
+            <p class="empty-text">Open a LeetCode problem page to begin automatic session tracking.</p>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <button class="btn btn-secondary" id="logout-btn">Log Out</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

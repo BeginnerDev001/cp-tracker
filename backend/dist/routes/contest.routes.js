@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const contest_controller_1 = require("../controllers/contest.controller");
+const validate_middleware_1 = require("../middleware/validate.middleware");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.requireAuth);
+router.get('/', (0, validate_middleware_1.validate)(contest_controller_1.listContestsSchema), contest_controller_1.getContests);
+router.get('/:platform/:platformContestId', (0, validate_middleware_1.validate)(contest_controller_1.getContestSchema), contest_controller_1.getContestByPlatformAndId);
+exports.default = router;
